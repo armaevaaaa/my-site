@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея — Расписание занятий</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1><i class="fas fa-camera-retro"></i> Фотогалерея</h1>
+            <p>Моменты учёбы, лекции и студенческая жизнь</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="gallery.html" class="active"><i class="fas fa-images"></i> Галерея</a></li>
+                <li><a href="contacts.html"><i class="fas fa-envelope"></i> Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="gallery-container">
+        <div class="stats-bar">
+            <span><i class="fas fa-image"></i> Фото: <span id="photo-counter">6</span></span>
+            <span><i class="fas fa-heart"></i> Всего лайков: <span id="total-likes">0</span></span>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+            <!-- Карточки фото с data-category -->
+            <div class="card" data-category="study">
+                <img src="assets/images/1.jpg" alt="Лекция по программированию">
+                <div class="card-info">
+                    <h3>Лекция по алгоритмам</h3>
+                    <p>Активная работа студентов</p>
+                    <button class="like-btn"><i class="far fa-heart"></i> <span class="likes">0</span></button>
+                </div>
+            </div>
+            <div class="card" data-category="exam">
+                <img src="assets/images/2.jpg" alt="Сессия">
+                <div class="card-info">
+                    <h3>Экзамен</h3>
+                    <p>Сдача сессии</p>
+                    <button class="like-btn"><i class="far fa-heart"></i> <span class="likes">0</span></button>
+                </div>
+            </div>
+            <div class="card" data-category="sport">
+                <img src="assets/images/3.jpg" alt="Физкультура">
+                <div class="card-info">
+                    <h3>Спортивные соревнования</h3>
+                    <p>Команда университета</p>
+                    <button class="like-btn"><i class="far fa-heart"></i> <span class="likes">0</span></button>
+                </div>
+            </div>
+            <div class="card" data-category="study">
+                <img src="assets/images/4.jpg" alt="Работа в лаборатории">
+                <div class="card-info">
+                    <h3>Лабораторные работы</h3>
+                    <p>Практические занятия</p>
+                    <button class="like-btn"><i class="far fa-heart"></i> <span class="likes">0</span></button>
+                </div>
+            </div>
+            <div class="card" data-category="exam">
+                <img src="assets/images/5.jpg"Подготовка к зачету">
+                <div class="card-info">
+                    <h3>Подготовка к зачёту</h3>
+                    <p>Групповая работа</p>
+                    <button class="like-btn"><i class="far fa-heart"></i> <span class="likes">0</span></button>
+                </div>
+            </div>
+            <div class="card" data-category="study">
+                <img src="assets/images/6.jpg" alt="Веб-разработка">
+                <div class="card-info">
+                    <h3>Вёрстка сайтов</h3>
+                    <p>Flexbox и Grid на практике</p>
+                    <button class="like-btn"><i class="far fa-heart"></i> <span class="likes">0</span></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© Армаева София, студент 1 курса, 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

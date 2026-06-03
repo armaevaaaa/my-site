@@ -1,0 +1,301 @@
+/* ========== ГЛОБАЛЬНЫЙ СБРОС И НАСТРОЙКИ ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f7fc;
+    color: #2c3e2f;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* ========== ПСЕВДОЭЛЕМЕНТЫ ========== */
+::selection {
+    background: #ffb347;
+    color: white;
+}
+
+.required-star::after {
+    content: " (обязательно)";
+    font-size: 12px;
+    color: #e67e22;
+    font-weight: normal;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #aaa;
+    font-style: italic;
+    transition: opacity 0.3s;
+}
+
+input:focus::placeholder, textarea:focus::placeholder {
+    opacity: 0.5;
+}
+
+/* ========== КАРТОЧКИ И ТЕНИ ========== */
+header, .contact-card, .feedback-form, .extra-block > div, .schedule-table, .card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+/* ========== ШАПКА И НАВИГАЦИЯ (FLEXBOX) ========== */
+header {
+    background: linear-gradient(135deg, #2c3e50, #3498db);
+    color: white;
+    padding: 20px 30px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    list-style: none;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 40px;
+    transition: 0.2s;
+}
+
+nav ul li a:hover {
+    background: rgba(255,255,255,0.3);
+    transform: scale(1.05);
+}
+
+nav ul li a.active {
+    background: #f39c12;
+    color: #2c3e50;
+}
+
+/* ========== ОСНОВНОЙ КОНТЕНТ ========== */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.intro, .schedule-preview, .features {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    border-left: 5px solid #f39c12;
+    padding-left: 15px;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow-x: auto;
+    display: block;
+}
+
+.schedule-table th, .schedule-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.schedule-table th {
+    background: #3498db;
+    color: white;
+}
+
+/* ========== ГАЛЕРЕЯ (CSS GRID) ========== */
+.gallery-container {
+    background: transparent;
+}
+.stats-bar {
+    background: white;
+    padding: 15px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+.card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+.card-info {
+    padding: 15px;
+}
+.like-btn {
+    background: #ecf0f1;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.like-btn:hover {
+    background: #ff6b6b;
+    color: white;
+}
+.like-btn.liked {
+    background: #e74c3c;
+    color: white;
+}
+
+/* ========== СТРАНИЦА КОНТАКТОВ ========== */
+.contacts-main {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.contact-card, .feedback-form {
+    padding: 25px;
+}
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin: 10px 0;
+    list-style: none;
+}
+.social-links a {
+    background: #3498db;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 30px;
+    text-decoration: none;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+input:focus, select:focus, textarea:focus {
+    border-color: #f39c12;
+    outline: none;
+}
+input:required, textarea:required {
+    background: #fffaf0;
+}
+input:invalid:not(:placeholder-shown) {
+    border-color: #e74c3c;
+}
+input:valid:not(:placeholder-shown) {
+    border-color: #2ecc71;
+}
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.checkbox-group input {
+    width: auto;
+}
+button[type="submit"] {
+    background: #f39c12;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 40px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+button[type="submit"]:hover {
+    background: #e67e22;
+    transform: scale(1.02);
+}
+.extra-block {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+.work-hours, .faq, .instruction {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+/* ========== ПСЕВДОКЛАСС :nth-child ========== */
+.schedule-table tbody tr:nth-child(even) {
+    background: #f9f9f9;
+}
+.schedule-table tbody tr:hover {
+    background: #f1f9ff;
+}
+.card:nth-child(3n) .like-btn {
+    background: #ffeaa7;
+}
+
+/* ========== АДАПТИВНОСТЬ (МЕДИА-ЗАПРОСЫ) ========== */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+    .stats-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    .contacts-main {
+        gap: 20px;
+    }
+    .extra-block {
+        grid-template-columns: 1fr;
+    }
+    .schedule-table {
+        font-size: 12px;
+    }
+}
+@media (max-width: 480px) {
+    .schedule-table th, .schedule-table td {
+        padding: 6px;
+    }
+}
